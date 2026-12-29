@@ -226,9 +226,17 @@ export default function OrderDetailPage() {
         {order.possibleDuplicateRefs.length > 0 && (
           <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
             <strong>Possible duplicate:</strong> Matches customer email, service, and received date with{" "}
-            <span className="font-mono font-semibold">
-              {order.possibleDuplicateRefs.join(", ")}
-            </span>
+            {order.possibleDuplicateRefs.map((ref, idx) => (
+              <span key={ref}>
+                {idx > 0 ? ", " : ""}
+                <Link
+                  href={`/orders/${ref}`}
+                  className="font-mono font-semibold underline hover:text-amber-700"
+                >
+                  {ref}
+                </Link>
+              </span>
+            ))}
             . Confirm before processing both.
           </div>
         )}

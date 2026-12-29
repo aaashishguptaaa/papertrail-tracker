@@ -367,7 +367,7 @@ export default function OperationsDashboard() {
                           }`}
                         >
                           Needed: <span className="font-mono">{order.neededBy}</span>
-                          {order.neededBeforeSla ? " (before SLA!)" : ""}
+                          {order.neededBeforeSla ? " (before SLA)" : ""}
                         </div>
                       )}
                     </td>
@@ -392,6 +392,14 @@ export default function OperationsDashboard() {
             </tbody>
           </table>
         </div>
+
+        {!loading && data && (
+          <div className="border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs text-slate-500">
+            {viewMode === "priority"
+              ? `Showing top ${data.orders.length} of ${data.summary.open} open orders`
+              : `Showing ${data.orders.length} of ${data.summary.total} orders`}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ The reference date (**Monday 11 January 2027**) lives in one place: `DEFAULT_TOD
 7. **Does the SLA clock pause while `ON_HOLD`?**
    - **Choice: No — keep counting from `receivedOn`.** Pausing automatically would hide stuck legacy holds like `PT-1009` from the Late filter. Instead, held orders stay visible with both their SLA status and an `On hold` badge.
 8. **Customer `neededBy` earlier than SLA (`PT-1007`, `PT-1008`, `PT-1011`)**
-   - `PT-1011` is requested for `2027-01-14`, six working days before its 10-wd SLA (`2027-01-22`). SLA status stays strictly tied to the target working days, while the Ops UI highlights `"before SLA!"` and Part 2 factors `neededBy` into urgency.
+   - `PT-1011` is requested for `2027-01-14`, six working days before its 10-wd SLA (`2027-01-22`). SLA status stays strictly tied to the target working days, while the Ops UI highlights `"before SLA"` and Part 2 factors `neededBy` into urgency.
 9. **Delivered orders (`PT-1005`)**
    - Never marked `LATE` or `AT_RISK` even when their SLA due date has passed.
 10. **What customers should not see on `/track`**
