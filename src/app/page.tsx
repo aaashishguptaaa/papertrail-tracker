@@ -264,13 +264,14 @@ export default function OperationsDashboard() {
                 <th className="px-4 py-3">SLA Due Date</th>
                 <th className="px-4 py-3">Status</th>
                 {viewMode === "priority" && <th className="px-4 py-3">Why Picked</th>}
+                <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading && (
                 <tr>
                   <td
-                    colSpan={viewMode === "priority" ? 8 : 7}
+                    colSpan={viewMode === "priority" ? 9 : 8}
                     className="px-4 py-10 text-center text-slate-500"
                   >
                     Loading orders...
@@ -281,7 +282,7 @@ export default function OperationsDashboard() {
               {!loading && data && data.orders.length === 0 && (
                 <tr>
                   <td
-                    colSpan={viewMode === "priority" ? 8 : 7}
+                    colSpan={viewMode === "priority" ? 9 : 8}
                     className="px-4 py-10 text-center text-slate-500"
                   >
                     No orders match the current filter.
@@ -303,7 +304,7 @@ export default function OperationsDashboard() {
                     <td className="px-4 py-3 align-top">
                       <Link
                         href={`/orders/${order.reference}`}
-                        className="font-mono font-semibold text-slate-900 hover:underline"
+                        className="font-mono font-semibold text-blue-700 hover:underline"
                       >
                         {order.reference}
                       </Link>
@@ -366,6 +367,14 @@ export default function OperationsDashboard() {
                         {isPriorityOrder(order) ? order.priorityReason : ""}
                       </td>
                     )}
+                    <td className="px-4 py-3 align-top text-right whitespace-nowrap">
+                      <Link
+                        href={`/orders/${order.reference}`}
+                        className="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900 transition-colors"
+                      >
+                        {order.stage === "DELIVERED" ? "View →" : "Manage →"}
+                      </Link>
+                    </td>
                   </tr>
                 ))}
             </tbody>

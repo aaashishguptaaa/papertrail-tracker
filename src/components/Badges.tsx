@@ -11,7 +11,7 @@ export function RiskBadge({ status }: { status: RiskStatus }) {
     LATE: "Late",
     AT_RISK: "At risk",
     ON_TRACK: "On track",
-    DELIVERED: "Delivered",
+    DELIVERED: "Complete",
   };
 
   return (
