@@ -4,6 +4,9 @@ An operations order-tracking app and customer status page built for the Globeia 
 
 **Stack:** Next.js (App Router, TypeScript), **Prisma ORM** (SQLite), Zod, Tailwind CSS, Vitest.
 
+**Live demo:** [https://papertrail-tracker.onrender.com](https://papertrail-tracker.onrender.com)  
+*(Hosted on Render's free tier—it may take ~30–50s to wake from sleep, and the sample SQLite database resets cleanly on restart.)*
+
 ---
 
 ## Run the App & Tests (3 Commands After Cloning)
@@ -69,7 +72,7 @@ The reference date (**Monday 11 January 2027**) lives in one place: `DEFAULT_TOD
 
 | Method & Path | Purpose |
 |---|---|
-| `GET /api/orders?stage=&risk=&view=` | List/filter orders, or pass `view=priority` for Part 2 Top 10 |
+| `GET /api/orders?stage=&risk=&q=&view=` | List, search, and filter orders, or pass `view=priority` for Part 2 Top 10 |
 | `GET /api/orders/:reference` | Order detail + audit history |
 | `POST /api/orders/:reference/transition` | Advance one stage (`{ actorName, targetStage? }`). Rejects skips, backwards moves, `ON_HOLD`, and `DELIVERED`. |
 | `POST /api/orders/:reference/hold` | Put on hold (`{ actorName, reason }`). Rejects empty reason, `ON_HOLD`, and `DELIVERED`. |
