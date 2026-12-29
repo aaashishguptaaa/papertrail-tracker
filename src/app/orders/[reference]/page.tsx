@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { RiskBadge, StageBadge, formatDueCountdown } from "@/components/Badges";
@@ -50,6 +50,8 @@ export default function OrderDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   const [actorName, setActorName] = useState("");
+  const [actorMissing, setActorMissing] = useState(false);
+  const actorInputRef = useRef<HTMLInputElement>(null);
   const [holdReason, setHoldReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -68,6 +70,7 @@ export default function OrderDetailPage() {
 
   const updateActorName = (val: string) => {
     setActorName(val);
+    if (val.trim()) setActorMissing(false);
     try {
       window.localStorage.setItem(ACTOR_STORAGE_KEY, val);
     } catch {
@@ -104,6 +107,16 @@ export default function OrderDetailPage() {
     payload: Record<string, unknown>,
     successMsg: string,
   ) => {
+    if (!actorName.trim()) {
+      setActorMissing(true);
+      setFeedback({
+        type: "error",
+        message: "Please enter your name first so this change can be recorded.",
+      });
+      actorInputRef.current?.focus();
+      return;
+    }
+
     setFeedback(null);
     setSubmitting(true);
     try {
@@ -307,14 +320,21 @@ export default function OrderDetailPage() {
 
           <label className="block space-y-1">
             <span className="text-xs font-medium text-slate-700">
-              Your name (recorded in history)
+              Your name (recorded in history){" "}
+              <span className="text-red-600">*</span>
             </span>
             <input
+              ref={actorInputRef}
               type="text"
               value={actorName}
               onChange={(e) => updateActorName(e.target.value)}
               placeholder="e.g. Aashish"
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+              aria-invalid={actorMissing}
+              className={`w-full rounded-md border px-3 py-2 text-sm focus:outline-none ${
+                actorMissing
+                  ? "border-red-400 ring-1 ring-red-400 focus:border-red-500"
+                  : "border-slate-300 focus:border-slate-900"
+              }`}
             />
           </label>
 

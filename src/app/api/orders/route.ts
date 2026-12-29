@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const stageFilter = searchParams.get("stage")?.trim().toUpperCase() || "";
     const riskFilter = searchParams.get("risk")?.trim().toUpperCase() || "";
+    const query = searchParams.get("q")?.trim().toLowerCase() || "";
     const view = searchParams.get("view")?.trim().toLowerCase() || "all";
 
     const { today, orders } = await listEnrichedOrders();
@@ -40,6 +41,15 @@ export async function GET(request: NextRequest) {
       } else {
         filtered = filtered.filter((o) => o.riskStatus === riskFilter);
       }
+    }
+
+    if (query) {
+      filtered = filtered.filter(
+        (o) =>
+          o.reference.toLowerCase().includes(query) ||
+          o.customerName.toLowerCase().includes(query) ||
+          o.emailNorm.includes(query),
+      );
     }
 
     // Default sort: late first, then at risk, then on track, then delivered, then dueDate

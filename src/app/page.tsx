@@ -49,6 +49,7 @@ export default function OperationsDashboard() {
   const [viewMode, setViewMode] = useState<"all" | "priority">("all");
   const [stageFilter, setStageFilter] = useState("ALL");
   const [riskFilter, setRiskFilter] = useState("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
   const [data, setData] = useState<OrdersResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +64,7 @@ export default function OperationsDashboard() {
       } else {
         if (stageFilter !== "ALL") params.set("stage", stageFilter);
         if (riskFilter !== "ALL") params.set("risk", riskFilter);
+        if (searchQuery.trim()) params.set("q", searchQuery.trim());
       }
 
       const res = await fetch(`/api/orders?${params.toString()}`, {
@@ -78,7 +80,7 @@ export default function OperationsDashboard() {
     } finally {
       setLoading(false);
     }
-  }, [viewMode, stageFilter, riskFilter]);
+  }, [viewMode, stageFilter, riskFilter, searchQuery]);
 
   useEffect(() => {
     void loadOrders();
@@ -194,6 +196,15 @@ export default function OperationsDashboard() {
 
         {viewMode === "all" ? (
           <div className="flex flex-wrap items-center gap-3">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search ref, name, or email..."
+              aria-label="Search orders by reference, customer name, or email"
+              className="w-56 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
+            />
+
             <label className="flex items-center gap-2 text-sm text-slate-600">
               <span>Stage</span>
               <select
@@ -224,12 +235,13 @@ export default function OperationsDashboard() {
               </select>
             </label>
 
-            {(stageFilter !== "ALL" || riskFilter !== "ALL") && (
+            {(stageFilter !== "ALL" || riskFilter !== "ALL" || searchQuery.trim() !== "") && (
               <button
                 type="button"
                 onClick={() => {
                   setStageFilter("ALL");
                   setRiskFilter("ALL");
+                  setSearchQuery("");
                 }}
                 className="text-sm text-slate-600 underline hover:text-slate-900"
               >
